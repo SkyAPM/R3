@@ -284,14 +284,14 @@ files = [
 
 [[package]]
 name = "cachetools"
-version = "8.0.4"
+version = "8.0.5"
 description = "Extensible memoizing collections and decorators"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "cachetools-8.0.4-py3-none-any.whl", hash = "sha256:848260eb4bd6dd7da26989f087080d8f08a745b1d3a6e1a27f64f0efe11a9a26"},
-    {file = "cachetools-8.0.4.tar.gz", hash = "sha256:ce520d6f857f34d792847328f1a55f567650c34f86be6a99ba720330f14b9abd"},
+    {file = "cachetools-8.0.5-py3-none-any.whl", hash = "sha256:bfde872a3964b249d4d8ff61a426010e44b2fa95c1984685831f84ceb678dca6"},
+    {file = "cachetools-8.0.5.tar.gz", hash = "sha256:cc2dbc2ee6c37e275b479eb2d3600582ac084a2018c19d2365be32f039264300"},
 ]
 
 [[package]]
@@ -416,7 +416,7 @@ version = "4.3.0"
 description = "A platform independent file lock."
 optional = false
 python-versions = ">=3.11"
-groups = ["demo", "dev"]
+groups = ["demo"]
 files = [
     {file = "filelock-4.3.0-py3-none-any.whl", hash = "sha256:f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979"},
     {file = "filelock-4.3.0.tar.gz", hash = "sha256:143407310acf479e82d88068e3b9a6486f45fb410c0ed8729fe7359eaabeb6f1"},
@@ -621,14 +621,14 @@ tqdm = ["tqdm"]
 
 [[package]]
 name = "gradio"
-version = "6.32.0"
+version = "6.33.0"
 description = "Python library for easily interacting with trained machine learning models"
 optional = false
 python-versions = ">=3.10"
 groups = ["demo"]
 files = [
-    {file = "gradio-6.32.0-py3-none-any.whl", hash = "sha256:0d5170c3dfa445ee932979ecf0abac43a3814b603868d4d2c6efec5b5605372c"},
-    {file = "gradio-6.32.0.tar.gz", hash = "sha256:4a5250eaf622154a28217f5d18d50c01b1a949842e11ebe2b1f8055a2fc92849"},
+    {file = "gradio-6.33.0-py3-none-any.whl", hash = "sha256:134f4a25013b61561073601007dfebcf8c2a9c9ada1c5051d496c81cae591208"},
+    {file = "gradio-6.33.0.tar.gz", hash = "sha256:1ac90d724574f314b6dbab90eb18dcd49eea3257e45c04b25b8e321d3c3887e8"},
 ]
 
 [package.dependencies]
@@ -2451,4 +2451,4 @@ watchdog = ["watchdog (>=2.3)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "5454c8570c11698c27cd1011437b7eb2323f2fee182a932edc3479e67daae067"
+content-hash = "531dc14ef8712676cb7531131042d992376ebe65ba8e7037910a84cd3f3507d4"
