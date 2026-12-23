@@ -70,6 +70,25 @@ data = json.loads(open(bom_path).read()); \
 open(bom_path, 'w').write(json.dumps(data, separators=(',', ':')))" \
   && rm -rf /tmp/msgpack-vendor
 
+# Replace pip's vendored urllib3 (2.7.0 in pip 26.2.x; 2.8.0 even in pip 26.3.1) with >=2.8.1 to fix
+# CVE-2026-97687, CVE-2026-97688, CVE-2026-97689 and CVE-2026-141412 to CVE-2026-141415.
+# Same approach as the msgpack patch above: urllib3 is a package tree, so the whole directory is
+# replaced, then pip's CycloneDX SBOM is updated and pip is smoke-tested.
+RUN pip install --target=/tmp/urllib3-vendor --no-deps "urllib3>=2.8.1" \
+  && VENDOR_DIR=/usr/local/lib/python3.13/site-packages/pip/_vendor \
+  && rm -rf "${VENDOR_DIR}/urllib3" \
+  && cp -r /tmp/urllib3-vendor/urllib3 "${VENDOR_DIR}/urllib3" \
+  && find "${VENDOR_DIR}/urllib3" -name __pycache__ -prune -exec rm -rf {} + \
+  && python3 -c "\
+import json, sys, importlib.metadata; \
+v = next(importlib.metadata.distributions(path=['/tmp/urllib3-vendor'])).version; \
+bom_path = '/usr/local/lib/python3.13/site-packages/pip/_vendor/bom.cdx.json'; \
+data = json.loads(open(bom_path).read()); \
+[c.update({'version': v, 'purl': f'pkg:pypi/urllib3@{v}', 'bom-ref': f'pkg:pypi/urllib3@{v}'}) or sys.stderr.write(f'Patched pip vendor urllib3 to {v}\n') for c in data.get('components', []) if c.get('name') == 'urllib3']; \
+open(bom_path, 'w').write(json.dumps(data, separators=(',', ':')))" \
+  && python3 -c "import pip._vendor.urllib3 as u, pip._vendor.requests; print('pip vendor urllib3', u.__version__)" \
+  && rm -rf /tmp/urllib3-vendor
+
 # Patch pip's internal vendor SBOM (bom.cdx.json) to reflect the upgraded setuptools version.
 # pip bundles a CycloneDX SBOM of its vendored build dependencies; the base Python image ships
 # pip with setuptools@70.3.0 recorded there. After upgrading setuptools above we update this
