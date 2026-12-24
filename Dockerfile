@@ -31,7 +31,10 @@ RUN python3.13 -m venv /venv \
 
 FROM cgr.dev/chainguard/wolfi-base
 
-RUN apk add --no-cache python-3.13
+# python-3.13 pulls in pip's wheel for ensurepip, which vendors its own setuptools, urllib3
+# and msgpack; scanners that unpack archives report their CVEs. Nothing at runtime uses it.
+RUN apk add --no-cache python-3.13 \
+  && rm -f /usr/share/python-wheels/pip-*.whl
 
 ENV PYTHONUNBUFFERED=1 PATH=/venv/bin:$PATH
 
