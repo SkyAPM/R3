@@ -60,6 +60,8 @@ jobs:
         run: |
           docker build -t r3:latest .
           docker save -o r3-image.tar r3:latest
+      - name: Run unit tests in the Docker image
+        run: docker run --rm --entrypoint python r3:latest -m pytest -v servers/tests
       - name: Upload docker images
         uses: actions/upload-artifact@v4
         with:
