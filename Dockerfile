@@ -104,6 +104,21 @@ data = json.loads(open(bom_path).read()); \
 [c.update({'version': v, 'purl': f'pkg:pypi/setuptools@{v}', 'bom-ref': f'pkg:pypi/setuptools@{v}'}) or sys.stderr.write(f'Updated setuptools SBOM ref to {v}\n') for c in data.get('components', []) if c.get('name') == 'setuptools']; \
 open(bom_path, 'w').write(json.dumps(data, separators=(',', ':')))"
 
+# The patches above update each component's version in pip's SBOM, but the SBOM's `dependencies`
+# refs and pip's _vendor/vendor.txt still name the old versions (msgpack 1.1.2, urllib3 2.7.0,
+# setuptools 70.3.0), and scanners that read them (e.g. XRay) still report CVE-2025-47273,
+# CVE-2026-23949, CVE-2026-57585, CVE-2026-114613, CVE-2026-97687 to CVE-2026-97689 and
+# CVE-2026-141412 to CVE-2026-141415. Rewrite every reference to the versions actually installed.
+RUN python3 -c "\
+import importlib.metadata, re; \
+import pip._vendor.msgpack as m, pip._vendor.urllib3 as u; \
+d = '/usr/local/lib/python3.13/site-packages/pip/_vendor/'; \
+versions = {'msgpack': '.'.join(map(str, m.version)), 'urllib3': u.__version__, 'setuptools': importlib.metadata.version('setuptools')}; \
+bom = open(d + 'bom.cdx.json').read(); txt = open(d + 'vendor.txt').read(); \
+[(bom := re.sub(rf'pkg:pypi/{n}@[^\"]+', f'pkg:pypi/{n}@{v}', bom), txt := re.sub(rf'(?m)^(\s*){n}==\S+', rf'\g<1>{n}=={v}', txt)) for n, v in versions.items()]; \
+open(d + 'bom.cdx.json', 'w').write(bom); open(d + 'vendor.txt', 'w').write(txt); \
+print('pip vendor metadata synced to', versions)"
+
 # Expose the gRPC service port
 EXPOSE 17128
 
