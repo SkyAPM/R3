@@ -68,6 +68,20 @@ jobs:
           name: docker-image
           path: r3-image.tar
 
+  docker-multi-arch:
+    # Same platforms as `make docker-push`, without pushing
+    name: Build Multi-arch Docker Image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source codes
+        uses: actions/checkout@v3
+        with:
+          submodules: true
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Build Docker image for linux/amd64 and linux/arm64
+        run: docker buildx build --platform linux/amd64,linux/arm64 --provenance=false .
+
   e2e:
     name: E2E test
     runs-on: ubuntu-latest
