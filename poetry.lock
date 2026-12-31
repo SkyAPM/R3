@@ -456,14 +456,14 @@ flake8 = ">=5"
 
 [[package]]
 name = "flake8-bugbear"
-version = "26.12.21"
+version = "26.12.27"
 description = "A plugin for flake8 finding likely bugs and design problems in your program. Contains warnings that don't belong in pyflakes and pycodestyle."
 optional = false
 python-versions = ">=3.11"
 groups = ["lint"]
 files = [
-    {file = "flake8_bugbear-26.12.21-py3-none-any.whl", hash = "sha256:10bdc8a05815975c889670444368691be6f0841df6e32d8eea52387a9cb07ac1"},
-    {file = "flake8_bugbear-26.12.21.tar.gz", hash = "sha256:c3e4c8790e03e2a695aaacbed17b242aba8f0e9918ddd8f7533eeb56d26a32e1"},
+    {file = "flake8_bugbear-26.12.27-py3-none-any.whl", hash = "sha256:005d5b561550b9d274da17cf3f872e8fbbba2f53d23d07c302de3e511c7025c1"},
+    {file = "flake8_bugbear-26.12.27.tar.gz", hash = "sha256:cb14fadcf815383aa074186d6bc2687a91bfecaccb5cfbfd0ab12288e2744b28"},
 ]
 
 [package.dependencies]
@@ -1138,22 +1138,22 @@ files = [
 
 [[package]]
 name = "jsonpickle"
-version = "4.1.4"
+version = "5.0.0"
 description = "jsonpickle encodes/decodes any Python object to/from JSON"
 optional = false
-python-versions = ">=3.8"
+python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "jsonpickle-4.1.4-py3-none-any.whl", hash = "sha256:c46024ba4acd8adb9a8b8485d074e141cbfacafe334c2aa982e5b32efabc2f0e"},
-    {file = "jsonpickle-4.1.4.tar.gz", hash = "sha256:8adf24cca611809b55ff5ed2ace850e1a3e4370dad5d363df71569b8f46c9645"},
+    {file = "jsonpickle-5.0.0-py3-none-any.whl", hash = "sha256:792063dc3ef20c2b7e121b66b222e3dac3dbdc487085707a559535111cee696a"},
+    {file = "jsonpickle-5.0.0.tar.gz", hash = "sha256:0e864012ed012b4d5b5c72ec54f8aceabe978f2e410046f5cfa7b6d7eaf8551e"},
 ]
 
 [package.extras]
 cov = ["pytest-cov"]
-dev = ["black", "pyupgrade"]
+dev = ["pyupgrade"]
 docs = ["furo", "rst.linker (>=1.9)", "sphinx (>=3.5)"]
-packaging = ["build", "setuptools (>=61.2)", "setuptools_scm[toml] (>=6.0)", "twine"]
-testing = ["PyYAML", "atheris (>=2.3.0,<2.4.0) ; python_version < \"3.12\"", "bson", "ecdsa", "feedparser", "gmpy2", "numpy", "pandas", "pymongo", "pytest (>=6.0,!=8.1.*)", "pytest-benchmark", "pytest-benchmark[histogram]", "pytest-checkdocs (>=1.2.3)", "pytest-enabler (>=1.0.1)", "pytest-ruff (>=0.2.1)", "scikit-learn", "scipy (>=1.9.3) ; python_version > \"3.10\"", "scipy ; python_version <= \"3.10\"", "simplejson", "sqlalchemy", "ujson"]
+packaging = ["build", "pypi-attestations", "setuptools (>=61.2)", "setuptools_scm[toml] (>=6.0)", "twine"]
+testing = ["PyYAML", "atheris (>=2.3.0,<2.4.0) ; python_version < \"3.12\"", "bson ; python_version < \"3.14\"", "ecdsa", "feedparser", "gmpy2", "isort", "mypy", "numpy (>=1.23)", "pandas", "pandas-stubs", "pymongo", "pytest (>=6.0,!=8.1.*)", "pytest-benchmark[histogram]", "pytest-checkdocs (>=1.2.3)", "pytest-enabler (>=1.0.1)", "pytest-ruff (>=0.2.1)", "scikit-learn", "scipy (>=1.9.3) ; python_version > \"3.10\"", "scipy ; python_version <= \"3.10\"", "simplejson", "sqlalchemy", "ujson"]
 
 [[package]]
 name = "markdown-it-py"
@@ -1885,14 +1885,14 @@ files = [
 
 [[package]]
 name = "pygments"
-version = "2.21.0"
+version = "2.21.1"
 description = "Pygments is a syntax highlighting package written in Python."
 optional = false
 python-versions = ">=3.9"
 groups = ["main", "demo"]
 files = [
-    {file = "pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"},
-    {file = "pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c"},
+    {file = "pygments-2.21.1-py3-none-any.whl", hash = "sha256:25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6"},
+    {file = "pygments-2.21.1.tar.gz", hash = "sha256:53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d"},
 ]
 
 [package.extras]
@@ -2445,4 +2445,4 @@ watchdog = ["watchdog (>=2.3)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.13"
-content-hash = "6450a5a0a5811a7cfc654d30024ad6d8952bd3b04669f55f4baa42bcaa7bb29f"
+content-hash = "909ec83657b7de810fd3a70705561f38da248a26c2f5d5a43dd03013d269db5c"
